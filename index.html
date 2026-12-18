@@ -161,6 +161,10 @@
   .dl:hover{filter:brightness(1.09)} .dl:active{transform:scale(.98)}
   .dl.alt{background:rgba(255,255,255,.08); color:var(--text); border:1px solid var(--line)}
   .dl svg{flex:none}
+  .card-note{
+    margin:16px 0 0; background:rgba(46,230,107,.09); border:1px solid rgba(46,230,107,.35);
+    color:#c9f7d8; border-radius:14px; padding:13px 15px; font-size:.94rem; font-weight:600;
+  }
 
   /* Hacker terminal cover (IMEI Reader) */
   .terminal-cover{
@@ -364,15 +368,16 @@
             <li>Full match rules — penalties, corners, offside</li>
           </ul>
           <div class="meta">
-            <span>📦 File size <b data-field="size">~99 MB</b></span>
+            <span>📦 File size <b data-field="size">~5 MB (base APK)</b></span>
             <span>🏷️ Version <b data-field="version">Latest</b></span>
             <span>📱 <b>Android</b></span>
             <span>🎮 Gamepad <b>Supported</b></span>
           </div>
+          <p class="card-note">Small download — open the game and tap Download HD Pack inside for full HD textures &amp; audio (~644 MB, 2 parts)</p>
           <div class="dl-row">
-            <a class="dl" href="https://drive.google.com/uc?id=1btHxflLndwF4d-a94eQL9w9rp7LRUPiA&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Football 2027 (Android APK)">
+            <a class="dl" href="https://drive.google.com/uc?id=146R_p9xqXK9O5XIzAjX25PmbDZSqWj2m&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Football 2027 (Android APK)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
-              <span>Download APK<small>Android · ~99 MB</small></span>
+              <span>Download APK<small>Android · ~5 MB</small></span>
             </a>
           </div>
         </div>
@@ -395,7 +400,7 @@
             <li>Keyboard, touch and USB gamepad support</li>
           </ul>
           <div class="meta">
-            <span>📦 File size <b data-field="size">PC ~73 MB · APK ~74 MB</b></span>
+            <span>📦 File size <b data-field="size">Lite ~73–74 MB · HD ~600–640 MB</b></span>
             <span>🏷️ Version <b data-field="version">2.1</b></span>
             <span>💻 <b>Windows</b></span>
             <span>📱 <b>Android</b></span>
@@ -412,6 +417,10 @@
             <a class="dl" href="https://drive.google.com/uc?id=1njEIBD8NScVnfiozQ92Z_zgh9Nj-zb34&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (HD APK ~640 MB)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
               <span>HD APK ~640 MB<small>Android · HD Graphics</small></span>
+            </a>
+            <a class="dl" href="https://drive.google.com/uc?id=1IanQY0aOrfCob3T77ushvFk1H6LVP0Le&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (HD PC ~600 MB)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
+              <span>HD PC ~600MB<small>Windows · HD Graphics</small></span>
             </a>
           </div>
         </div>
@@ -579,7 +588,7 @@
       <div class="panel">
         <h3><span class="plat w" aria-hidden="true">💻</span> PC (Windows)</h3>
         <ol class="steps">
-          <li><span>Tap the <b>Download PC</b> button on Kalay Car Game to get the <code>.exe</code> file (~73 MB).</span></li>
+          <li><span>Tap the <b>Download PC</b> button on Kalay Car Game to get the Lite <code>.exe</code> file (~73 MB), or <b>HD PC ~600MB</b> for the HD Windows installer with a Desktop icon.</span></li>
           <li><span>Double-click the file to open it.</span></li>
           <li><span>If the blue SmartScreen warning appears, click <code>More info</code> → <code>Run anyway</code>.</span></li>
           <li><span>The game opens straight in its own window, no browser 🏎️ It may need the <code>Microsoft Edge WebView2 Runtime</code>, which is already included on most Windows 10/11 PCs — if it is missing, install it free from Microsoft.</span></li>
@@ -734,7 +743,8 @@
         if (!s) return;
         ['title','desc','version','size'].forEach(function(k){
           if (typeof s[k] !== 'string' || !s[k] || /[\u1000-\u109F]/.test(s[k])) return;
-          if (id === 'racing' && k === 'size' && s[k] === 'PC 169 MB') return;
+          if (id === 'football' && k === 'size' && s[k] === '~99 MB') return;
+          if (id === 'racing' && k === 'size' && (s[k] === 'PC 169 MB' || s[k] === 'PC ~73 MB · APK ~74 MB')) return;
           if (id === 'racing' && k === 'version' && s[k] === 'Latest') return;
           if (id === 'qcn-imei-reader' && k === 'title') s[k] = s[k].split('QCN IMEI Reader').join('IMEI Reader');
           if (id === 'qcn-imei-reader' && k === 'size' && (s[k] === '~386 KB (ZIP)' || s[k] === '~395 KB (ZIP)')) return;
@@ -745,7 +755,7 @@
         if (typeof s.visible === 'boolean') merged.games[id].visible = s.visible;
         if (Array.isArray(s.links)) {
           merged.games[id].links.forEach(function(link, i){
-            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1) link.url = s.links[i].url.trim();
+            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1 && !(id === 'football' && s.links[i].url.indexOf('1btHxflLndwF4d-a94eQL9w9rp7LRUPiA') !== -1)) link.url = s.links[i].url.trim();
           });
         }
       });
