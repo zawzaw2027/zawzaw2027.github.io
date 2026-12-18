@@ -400,19 +400,20 @@
             <li>Keyboard, touch and USB gamepad support</li>
           </ul>
           <div class="meta">
-            <span>📦 File size <b data-field="size">Lite ~73–74 MB · HD ~600–640 MB</b></span>
+            <span>📦 File size <b data-field="size">Lite PC ~66 MB · Lite APK ~67 MB · HD ~600–640 MB</b></span>
             <span>🏷️ Version <b data-field="version">2.1</b></span>
             <span>💻 <b>Windows</b></span>
             <span>📱 <b>Android</b></span>
           </div>
+          <p class="card-note">Small Lite download — open the game and tap Download HD Pack inside for full HD graphics &amp; audio</p>
           <div class="dl-row">
-            <a class="dl" href="https://drive.google.com/uc?id=1oR_l0z1LQdTR4vRAMk4WYo0ifOROl-uG&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (PC Windows)">
+            <a class="dl" href="https://drive.google.com/uc?id=1J4UB6L3HAnQIV1A-wMxwLA656KtSMj0D&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (Lite PC Windows)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
-              <span>Download PC<small>Windows · ~73 MB</small></span>
+              <span>Download PC<small>Windows · Lite ~66 MB</small></span>
             </a>
-            <a class="dl alt" href="https://drive.google.com/uc?id=1HUcEOe9VdQ03yKrY1p2_QkFuZAY_yBrz&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (Android APK)">
+            <a class="dl alt" href="https://drive.google.com/uc?id=1XYmA5JrsUVUpWjjZcRVQl_IwpYzhB1nF&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (Lite Android APK)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
-              <span>Download APK<small>Android · ~74 MB</small></span>
+              <span>Download APK<small>Android · Lite ~67 MB</small></span>
             </a>
             <a class="dl" href="https://drive.google.com/uc?id=1njEIBD8NScVnfiozQ92Z_zgh9Nj-zb34&amp;export=download" target="_blank" rel="noopener" data-download="Kalay Car Game (HD APK ~640 MB)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
@@ -588,7 +589,7 @@
       <div class="panel">
         <h3><span class="plat w" aria-hidden="true">💻</span> PC (Windows)</h3>
         <ol class="steps">
-          <li><span>Tap the <b>Download PC</b> button on Kalay Car Game to get the Lite <code>.exe</code> file (~73 MB), or <b>HD PC ~600MB</b> for the HD Windows installer with a Desktop icon.</span></li>
+          <li><span>Tap the <b>Download PC</b> button on Kalay Car Game to get the Lite <code>.exe</code> file (~66 MB), or <b>HD PC ~600MB</b> for the HD Windows installer with a Desktop icon.</span></li>
           <li><span>Double-click the file to open it.</span></li>
           <li><span>If the blue SmartScreen warning appears, click <code>More info</code> → <code>Run anyway</code>.</span></li>
           <li><span>The game opens straight in its own window, no browser 🏎️ It may need the <code>Microsoft Edge WebView2 Runtime</code>, which is already included on most Windows 10/11 PCs — if it is missing, install it free from Microsoft.</span></li>
@@ -744,7 +745,7 @@
         ['title','desc','version','size'].forEach(function(k){
           if (typeof s[k] !== 'string' || !s[k] || /[\u1000-\u109F]/.test(s[k])) return;
           if (id === 'football' && k === 'size' && s[k] === '~99 MB') return;
-          if (id === 'racing' && k === 'size' && (s[k] === 'PC 169 MB' || s[k] === 'PC ~73 MB · APK ~74 MB')) return;
+          if (id === 'racing' && k === 'size' && (s[k] === 'PC 169 MB' || s[k] === 'PC ~73 MB · APK ~74 MB' || s[k] === 'Lite ~73–74 MB · HD ~600–640 MB')) return;
           if (id === 'racing' && k === 'version' && s[k] === 'Latest') return;
           if (id === 'qcn-imei-reader' && k === 'title') s[k] = s[k].split('QCN IMEI Reader').join('IMEI Reader');
           if (id === 'qcn-imei-reader' && k === 'size' && (s[k] === '~386 KB (ZIP)' || s[k] === '~395 KB (ZIP)')) return;
@@ -755,7 +756,7 @@
         if (typeof s.visible === 'boolean') merged.games[id].visible = s.visible;
         if (Array.isArray(s.links)) {
           merged.games[id].links.forEach(function(link, i){
-            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1 && !(id === 'football' && s.links[i].url.indexOf('1btHxflLndwF4d-a94eQL9w9rp7LRUPiA') !== -1)) link.url = s.links[i].url.trim();
+            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1 && !(id === 'football' && s.links[i].url.indexOf('1btHxflLndwF4d-a94eQL9w9rp7LRUPiA') !== -1) && !(id === 'racing' && (s.links[i].url.indexOf('1oR_l0z1LQdTR4vRAMk4WYo0ifOROl-uG') !== -1 || s.links[i].url.indexOf('1HUcEOe9VdQ03yKrY1p2_QkFuZAY_yBrz') !== -1))) link.url = s.links[i].url.trim();
           });
         }
       });
