@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Zaw Zaw Official Website — Games, AI Apps & Tools</title>
-<meta name="description" content="Zaw Zaw Official Website — Kalay Football 2027, Kalay Car Game, Kalay AI, Kalay AI Video, IMEI Reader and F Flash Tool. Free games, AI apps and tools by Zaw Zaw for Android and PC." />
+<meta name="description" content="Zaw Zaw Official Website — Kalay Football 2027, Kalay Car Game, Kalay AI, Kalay AI Video, IMEI Reader, F Flash Tool and Z VPN. Free games, AI apps and tools by Zaw Zaw for Android and PC." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -186,6 +186,39 @@
   @keyframes t-blink{50%{opacity:0}}
   .badge.tool{color:#2ee66b}
 
+  /* Z VPN cover */
+  .vpn-cover{
+    position:absolute; inset:0; overflow:hidden; color:#eafff6;
+    background:radial-gradient(420px 240px at 22% 18%,rgba(46,230,107,.34),transparent 62%),
+               radial-gradient(420px 260px at 86% 88%,rgba(34,200,242,.30),transparent 62%),
+               linear-gradient(135deg,#04140d,#07182b 58%,#0a1030);
+    padding:20px 22px; display:flex; align-items:center; gap:20px;
+  }
+  .vpn-cover::before,.vpn-cover::after{
+    content:""; position:absolute; border:1px solid rgba(46,230,107,.22); border-radius:50%;
+  }
+  .vpn-cover::before{width:240px;height:240px;left:-70px;top:-90px}
+  .vpn-cover::after{width:340px;height:340px;right:-130px;bottom:-190px;border-color:rgba(34,200,242,.20)}
+  .vpn-shield{
+    position:relative; z-index:1; flex:none; width:104px; height:118px;
+    display:grid; place-items:center;
+    background:linear-gradient(160deg,#2ee66b,#12b76a 55%,#0a8f8f);
+    clip-path:polygon(50% 0,92% 14%,92% 52%,50% 100%,8% 52%,8% 14%);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .vpn-shield span{font-size:3.4rem; font-weight:900; color:#04140d; line-height:1; margin-top:-10px}
+  .vpn-info{position:relative; z-index:1; min-width:0}
+  .vpn-info .v-title{font-size:clamp(1.5rem,4vw,2.1rem); font-weight:900; line-height:1.1; letter-spacing:.01em}
+  .vpn-info .v-sub{color:#b9f4d2; font-weight:700; margin-top:3px}
+  .vpn-status{
+    display:inline-flex; align-items:center; gap:8px; margin-top:13px;
+    background:rgba(46,230,107,.14); border:1px solid rgba(46,230,107,.45); color:#8ff5b4;
+    font-weight:900; font-size:.8rem; letter-spacing:.08em; padding:6px 13px; border-radius:999px;
+  }
+  .vpn-status i{width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 12px #2ee66b}
+  .vpn-servers{margin-top:13px; color:#cfe6ff; font-weight:700; font-size:.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  @media (max-width:480px){ .vpn-shield{width:78px;height:90px} .vpn-shield span{font-size:2.5rem} .vpn-cover{gap:14px;padding:18px} }
+
   .note{
     margin-top:22px; background:rgba(255,210,62,.08); border:1px solid rgba(255,210,62,.35);
     color:#ffe9a8; border-radius:16px; padding:16px 18px; font-size:.96rem;
@@ -313,7 +346,7 @@
   <div class="wrap hero-in">
     <span class="hero-tag">● Official Website · Free Games, AI Apps & Tools</span>
     <h1>Zaw Zaw<br><span class="grad">Official Website</span></h1>
-    <p class="lead">Welcome to the official website of Zaw Zaw. Football, racing games, AI apps and PC tools by Zaw Zaw, all in one place — made for your phone (Android) and your computer (PC).</p>
+    <p class="lead">Welcome to the official website of Zaw Zaw. Football, racing games, AI apps, PC tools and Z VPN by Zaw Zaw, all in one place — made for your phone (Android) and your computer (PC).</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#games">🎮 Browse Games, Apps & Tools</a>
       <a class="btn btn-ghost" href="#install">How to Install</a>
@@ -322,6 +355,7 @@
       <div class="stat"><b>2</b><span>3D Games</span></div>
       <div class="stat"><b>2</b><span>AI Apps</span></div>
       <div class="stat"><b>2</b><span>PC Tools</span></div>
+      <div class="stat"><b>1</b><span>VPN App</span></div>
       <div class="stat"><b>Android + PC</b><span>Platforms</span></div>
       <div class="stat"><b>Free</b><span>Downloads</span></div>
     </div>
@@ -347,6 +381,7 @@
       <button class="chip" type="button" data-filter="android" aria-pressed="false">📱 Android</button>
       <button class="chip" type="button" data-filter="pc" aria-pressed="false">💻 PC</button>
       <button class="chip" type="button" data-filter="tool" aria-pressed="false">🛠️ Tools</button>
+      <button class="chip" type="button" data-filter="vpn" aria-pressed="false">🛡️ VPN</button>
     </div>
 
     <div class="grid" id="card-grid">
@@ -565,6 +600,47 @@
         </div>
       </article>
 
+
+      <!-- Z VPN -->
+      <article class="card" data-id="z-vpn" data-kind="tool" data-platforms="android vpn" style="--accent:#2ee66b">
+        <div class="card-media">
+          <div class="terminal-cover" role="img" aria-label="Z VPN — hacker-style terminal showing a connected WireGuard tunnel">
+            <div class="t-title">root@zawzaw:~# ./z_vpn --connect</div>
+            <div class="t-line t-dim">[*] WireGuard tunnel ......... OK</div>
+            <div class="t-line">[+] <span class="t-imei">CONNECTED &gt;&gt; Singapore</span></div>
+            <div class="t-line">[+] <span class="t-imei">IP hidden · encrypted</span></div>
+            <div class="t-line t-dim">[✓] Fast · Private · One Tap<span class="t-cursor" aria-hidden="true"></span></div>
+          </div>
+          <div class="badges"><span class="badge android">ANDROID</span><span class="badge free">FREE</span><span class="badge tool">HACKER</span></div>
+        </div>
+        <div class="card-body">
+          <h3>Z VPN</h3>
+          <div class="card-sub">Android VPN App · Hacker Edition · Created by Zaw Zaw</div>
+          <p class="card-desc">Hacker-style VPN for Android — black screen, green terminal. One tap to connect with the WireGuard protocol — browse, watch and play with a private, encrypted connection.</p>
+          <ul class="feats">
+            <li>Hacker terminal style — black &amp; green</li>
+            <li>One-tap connect — no sign-up, no account</li>
+            <li>Fast WireGuard protocol for smooth browsing &amp; gaming</li>
+            <li>Free server config guide built in — get connected in minutes</li>
+            <li>Import your own WireGuard config file</li>
+            <li>Live connection status and speed display</li>
+          </ul>
+          <div class="meta">
+            <span>📦 File size <b data-field="size">~2.2 MB</b></span>
+            <span>🏷️ Version <b data-field="version">1.1 Hacker Edition</b></span>
+            <span>📱 <b>Android</b></span>
+            <span>🛡️ <b>WireGuard</b></span>
+          </div>
+          <p class="card-note">Tip for the best speed: pick the server closest to you. Free servers can get busy at peak times — if one feels slow, switch to another server.</p>
+          <div class="dl-row">
+            <a class="dl" href="https://drive.google.com/uc?id=1y6_N49pameR-glNYfKwPma7dAJPTjw1V&amp;export=download" target="_blank" rel="noopener" data-download="Z VPN (Android APK)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>
+              <span>Download APK<small>Android · ~2.2 MB</small></span>
+            </a>
+          </div>
+        </div>
+      </article>
+
     </div>
 
   </section>
@@ -620,6 +696,10 @@
         <p>The games can be played offline. Online matches with friends in Football need internet, and Kalay AI and Kalay AI Video need internet because they use AI services.</p>
       </details>
       <details>
+        <summary>How do I use Z VPN?</summary>
+        <p>Install the APK, open Z VPN and follow the free server config guide inside the app to add a server, then tap the big connect button. Android will ask for VPN permission the first time — tap <b>OK</b>. For the best speed, choose the server closest to you.</p>
+      </details>
+      <details>
         <summary>The download is not working — what should I do?</summary>
         <p>Check your internet connection and try again. If Google Drive shows a warning page, tap <b>Download anyway</b>. If it still does not work, please check back later — the Admin keeps the links up to date.</p>
       </details>
@@ -631,7 +711,7 @@
 <footer>
   <div class="wrap foot">
     <div class="credit" id="credit">Created by <span class="grad">Zaw Zaw</span> 🎮</div>
-    <p>Zaw Zaw Official Website — football, racing games, AI apps and PC tools by Zaw Zaw. If you enjoy them, share them with your friends.</p>
+    <p>Zaw Zaw Official Website — football, racing games, AI apps, PC tools and Z VPN by Zaw Zaw. If you enjoy them, share them with your friends.</p>
   </div>
 </footer>
 
@@ -726,7 +806,7 @@
       };
     });
     return {
-      announcement: '✅ All downloads are ready — tap a button to download right away. 🛠️ New: F Flash Tool (Hacker Edition, Windows ZIP ~620 KB) is now available, alongside IMEI Reader.',
+      announcement: '✅ All downloads are ready — tap a button to download right away. 🛡️ New: Z VPN for Android (~2.2 MB) — one-tap WireGuard VPN by Zaw Zaw. 🛠️ F Flash Tool and IMEI Reader are also available for Windows.',
       games: games
     };
   }
@@ -738,7 +818,7 @@
       if (!raw) return JSON.parse(JSON.stringify(DEFAULTS));
       var saved = JSON.parse(raw);
       var merged = JSON.parse(JSON.stringify(DEFAULTS));
-      if (typeof saved.announcement === 'string' && !/[\u1000-\u109F]/.test(saved.announcement) && saved.announcement.indexOf('19 December 2026') === -1 && saved.announcement.indexOf('QCN IMEI Reader') === -1 && saved.announcement.indexOf('Zaw Zaw Phone Service Tool') === -1 && !(saved.announcement.indexOf('IMEI Reader (Hacker Edition') !== -1 && saved.announcement.indexOf('Phone Service') === -1) && !(saved.announcement.indexOf('Kalay Car Game Version 2.1') !== -1 && saved.announcement.indexOf('IMEI Reader') === -1)) merged.announcement = saved.announcement;
+      if (typeof saved.announcement === 'string' && !/[\u1000-\u109F]/.test(saved.announcement) && saved.announcement.indexOf('Z VPN') !== -1 && saved.announcement.indexOf('19 December 2026') === -1 && saved.announcement.indexOf('QCN IMEI Reader') === -1 && saved.announcement.indexOf('Zaw Zaw Phone Service Tool') === -1 && !(saved.announcement.indexOf('IMEI Reader (Hacker Edition') !== -1 && saved.announcement.indexOf('Phone Service') === -1) && !(saved.announcement.indexOf('Kalay Car Game Version 2.1') !== -1 && saved.announcement.indexOf('IMEI Reader') === -1)) merged.announcement = saved.announcement;
       Object.keys(merged.games).forEach(function(id){
         var s = saved.games && saved.games[id];
         if (!s) return;
@@ -751,12 +831,14 @@
           if (id === 'qcn-imei-reader' && k === 'size' && (s[k] === '~386 KB (ZIP)' || s[k] === '~395 KB (ZIP)')) return;
           if (id === 'phone-service-tool' && k === 'title' && s[k] === 'Zaw Zaw Phone Service Tool') return;
           if (id === 'phone-service-tool' && k === 'size' && s[k] === '~528 KB (ZIP)') return;
+          if (id === 'z-vpn' && k === 'version' && s[k] === 'Latest') return;
+          if (id === 'z-vpn' && k === 'desc' && s[k].indexOf('Hacker') === -1) return;
           merged.games[id][k] = s[k];
         });
         if (typeof s.visible === 'boolean') merged.games[id].visible = s.visible;
         if (Array.isArray(s.links)) {
           merged.games[id].links.forEach(function(link, i){
-            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1 && !(id === 'football' && s.links[i].url.indexOf('1btHxflLndwF4d-a94eQL9w9rp7LRUPiA') !== -1) && !(id === 'racing' && (s.links[i].url.indexOf('1oR_l0z1LQdTR4vRAMk4WYo0ifOROl-uG') !== -1 || s.links[i].url.indexOf('1HUcEOe9VdQ03yKrY1p2_QkFuZAY_yBrz') !== -1))) link.url = s.links[i].url.trim();
+            if (s.links[i] && typeof s.links[i].url === 'string' && s.links[i].url.trim() && s.links[i].url.indexOf('muse.ai/files') === -1 && !(id === 'football' && s.links[i].url.indexOf('1btHxflLndwF4d-a94eQL9w9rp7LRUPiA') !== -1) && !(id === 'racing' && (s.links[i].url.indexOf('1oR_l0z1LQdTR4vRAMk4WYo0ifOROl-uG') !== -1 || s.links[i].url.indexOf('1HUcEOe9VdQ03yKrY1p2_QkFuZAY_yBrz') !== -1)) && !(id === 'z-vpn' && s.links[i].url.indexOf('1pMSxHGm6Nl4E9-eVi3-qeRNkiDw4YJL0') !== -1)) link.url = s.links[i].url.trim();
           });
         }
       });
